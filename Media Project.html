@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Art as Activism — The Power of Creative Resistance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --ink:#0d0b09;
+  --cream:#faf6ef;
+  --gold:#b8860b;
+  --gold-light:#e8c84a;
+  --red:#9b2335;
+  --warm:#f0e8d8;
+  --mid:#6b5f50;
+  --pale:#ede6d8;
+}
+
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:.4;
+}
+
+/* ─── PAGE 1 HERO ─── */
+.page-1{
+  min-height:100vh;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  background:var(--ink);
+  position:relative;
+  overflow:hidden;
+}
+
+/* large decorative letterform */
+.deco-letter{
+  position:absolute;
+  right:-2vw;top:-4vh;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28rem,50vw,56rem);
+  font-weight:900;
+  font-style:italic;
+  color:rgba(184,134,11,0.06);
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+  letter-spacing:-.06em;
+}
+
+.page-1-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  padding:2.5rem 4rem;
+  border-bottom:1px solid rgba(250,246,239,0.1);
+}
+.site-label{
+  font-size:.65rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+}
+.header-right{
+  font-size:.65rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(250,246,239,0.35);
+  text-align:right;
+}
+
+.hero-body{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  align-items:end;
+  padding:4rem 4rem 0;
+}
+.hero-left{
+  padding-bottom:3rem;
+}
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:.8rem;
+  font-size:.62rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-bottom:2rem;
+}
+.hero-kicker::before{
+  content:'';width:2.5rem;height:1px;background:var(--gold-light);
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,5.5vw,6.5rem);
+  font-weight:900;
+  line-height:.95;
+  letter-spacing:-.03em;
+  color:var(--cream);
+  margin-bottom:2rem;
+}
+.hero-title span{
+  display:block;
+  font-style:italic;
+  color:var(--gold-light);
+}
+.hero-desc{
+  font-size:1.05rem;
+  line-height:1.85;
+  color:rgba(250,246,239,0.6);
+  max-width:44ch;
+  font-weight:300;
+  margin-bottom:2.5rem;
+}
+.hero-stat-row{
+  display:flex;
+  gap:2.5rem;
+  margin-top:.5rem;
+}
+.hero-stat{
+  border-left:2px solid var(--gold);
+  padding-left:1rem;
+}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  font-weight:700;
+  color:var(--gold-light);
+  line-height:1;
+}
+.stat-label{
+  font-size:.7rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(250,246,239,0.45);
+  margin-top:.2rem;
+}
+
+.hero-right{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  align-self:stretch;
+  padding-bottom:0;
+}
+.definition-box{
+  background:rgba(184,134,11,0.12);
+  border:1px solid rgba(184,134,11,0.25);
+  padding:2rem;
+  margin-bottom:1px;
+}
+.def-word{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+  font-style:italic;
+  color:var(--gold-light);
+  margin-bottom:.5rem;
+}
+.def-text{
+  font-size:.9rem;
+  line-height:1.75;
+  color:rgba(250,246,239,.65);
+  font-weight:300;
+}
+.pull-quote-box{
+  background:var(--red);
+  padding:2rem;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.pq-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  font-style:italic;
+  line-height:1.45;
+  color:var(--cream);
+  margin-bottom:1rem;
+}
+.pq-attr{
+  font-size:.65rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(250,246,239,.55);
+}
+
+/* ─── DIVIDER BAND ─── */
+.band{
+  background:var(--gold);
+  padding:.85rem 4rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  overflow:hidden;
+  position:relative;
+}
+.band-text{
+  font-size:.65rem;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--ink);
+  font-weight:500;
+  white-space:nowrap;
+}
+.band-line{
+  flex:1;
+  height:1px;
+  background:rgba(13,11,9,.2);
+  margin:0 2rem;
+}
+
+/* ─── SECTION COMMON ─── */
+section{
+  padding:5rem 4rem;
+  position:relative;
+}
+
+/* ─── WHAT IS SECTION ─── */
+#what-is{
+  background:var(--warm);
+}
+.two-col{
+  display:grid;
+  grid-template-columns:5fr 4fr;
+  gap:5rem;
+  align-items:start;
+  margin-top:3rem;
+}
+.s-eyebrow{
+  font-size:.6rem;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.s-eyebrow::before{content:'';width:1.5rem;height:1px;background:var(--gold);}
+.s-heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin-bottom:1.8rem;
+}
+.s-heading em{font-style:italic;color:var(--red);}
+.body-text p{
+  font-size:1rem;
+  line-height:1.9;
+  color:#3a3028;
+  margin-bottom:1.2rem;
+  font-weight:300;
+}
+.body-text p strong{font-weight:500;color:var(--ink);}
+
+.fact-stack{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.fact-card{
+  background:var(--ink);
+  color:var(--cream);
+  padding:1.6rem;
+  position:relative;
+  overflow:hidden;
+}
+.fact-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);
+}
+.fc-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(232,200,74,.15);
+  line-height:1;
+  margin-bottom:.5rem;
+}
+.fc-title{
+  font-size:.8rem;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-bottom:.5rem;
+}
+.fc-body{
+  font-size:.85rem;
+  line-height:1.7;
+  color:rgba(250,246,239,.6);
+  font-weight:300;
+}
+
+/* ─── TIMELINE ─── */
+#timeline{
+  background:var(--ink);
+  overflow:hidden;
+}
+#timeline .s-heading{color:var(--cream);}
+#timeline .s-heading em{color:var(--gold-light);}
+#timeline .s-eyebrow{color:var(--gold-light);}
+#timeline .s-eyebrow::before{background:var(--gold-light);}
+
+.timeline-track{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1px;
+  background:rgba(250,246,239,.08);
+  margin-top:3.5rem;
+}
+.tl-item{
+  background:var(--ink);
+  padding:2rem 1.5rem;
+  border-bottom:3px solid transparent;
+  transition:border-color .3s,background .3s;
+  position:relative;
+}
+.tl-item:hover{background:rgba(184,134,11,.08);border-bottom-color:var(--gold);}
+.tl-year{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--gold);
+  line-height:1;
+  margin-bottom:.6rem;
+}
+.tl-artist{
+  font-size:.75rem;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--cream);
+  margin-bottom:.5rem;
+}
+.tl-work{
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;
+  font-style:italic;
+  color:rgba(250,246,239,.55);
+  margin-bottom:.8rem;
+  line-height:1.3;
+}
+.tl-desc{
+  font-size:.78rem;
+  line-height:1.7;
+  color:rgba(250,246,239,.45);
+  font-weight:300;
+}
+.tl-src{
+  margin-top:1rem;
+  font-size:.58rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:rgba(184,134,11,.5);
+}
+
+/* ─── MECHANISMS SECTION ─── */
+#mechanisms{
+  background:var(--pale);
+}
+.mech-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:3rem;
+}
+.mech-card{
+  background:var(--cream);
+  border:1px solid rgba(184,134,11,.2);
+  padding:2rem;
+  position:relative;
+}
+.mech-icon{
+  font-size:2rem;
+  margin-bottom:1rem;
+  line-height:1;
+}
+.mech-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:.7rem;
+}
+.mech-body{
+  font-size:.88rem;
+  line-height:1.8;
+  color:var(--mid);
+  font-weight:300;
+}
+.mech-src{
+  margin-top:1.2rem;
+  font-size:.58rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  border-top:1px solid rgba(184,134,11,.15);
+  padding-top:.8rem;
+}
+.mech-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:var(--gold);
+}
+
+/* ─── CASE STUDY ─── */
+#cases{
+  background:var(--red);
+  color:var(--cream);
+}
+#cases .s-eyebrow{color:rgba(250,246,239,.6);}
+#cases .s-eyebrow::before{background:rgba(250,246,239,.6);}
+#cases .s-heading{color:var(--cream);}
+#cases .s-heading em{color:var(--gold-light);}
+
+.cases-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:rgba(250,246,239,.15);
+  margin-top:3rem;
+}
+.case-cell{
+  background:var(--red);
+  padding:2.5rem;
+  transition:background .3s;
+}
+.case-cell:hover{background:rgba(0,0,0,.2);}
+.case-tag{
+  font-size:.58rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-bottom:1rem;
+}
+.case-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--cream);
+  line-height:1.2;
+  margin-bottom:.5rem;
+}
+.case-sub{
+  font-size:.75rem;
+  letter-spacing:.08em;
+  color:rgba(250,246,239,.5);
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.case-body{
+  font-size:.9rem;
+  line-height:1.8;
+  color:rgba(250,246,239,.75);
+  font-weight:300;
+}
+.case-src{
+  margin-top:1.2rem;
+  font-size:.58rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:rgba(232,200,74,.6);
+}
+
+/* ─── DIGITAL AGE ─── */
+#digital{
+  background:var(--warm);
+}
+.digital-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+  margin-top:3rem;
+}
+.digital-left .body-text p{color:#3a3028;}
+.digital-right{
+  display:flex;
+  flex-direction:column;
+  gap:1.5rem;
+}
+.stat-banner{
+  background:var(--ink);
+  color:var(--cream);
+  padding:1.8rem 2rem;
+  display:flex;
+  align-items:baseline;
+  gap:1.2rem;
+}
+.sb-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  font-weight:900;
+  color:var(--gold-light);
+  line-height:1;
+  flex-shrink:0;
+}
+.sb-text{
+  font-size:.85rem;
+  line-height:1.6;
+  color:rgba(250,246,239,.65);
+  font-weight:300;
+}
+.sb-src{
+  font-size:.6rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(232,200,74,.5);
+  margin-top:.3rem;
+}
+.digital-quote{
+  border-left:3px solid var(--gold);
+  padding:1.2rem 1.5rem;
+  background:rgba(184,134,11,.08);
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;
+  font-style:italic;
+  line-height:1.55;
+  color:var(--ink);
+}
+.dq-attr{
+  margin-top:.7rem;
+  font-size:.62rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--mid);
+  font-family:'DM Sans',sans-serif;
+  font-style:normal;
+}
+
+/* ─── DEBATE BAND ─── */
+#debate{
+  background:var(--ink);
+  padding:5rem 4rem;
+}
+.debate-heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.8rem);
+  font-weight:700;
+  color:var(--cream);
+  margin-bottom:2.5rem;
+  max-width:30ch;
+  line-height:1.2;
+}
+.debate-heading em{font-style:italic;color:var(--gold-light);}
+.debate-cols{
+  display:grid;
+  grid-template-columns:1fr 1px 1fr;
+  gap:3rem;
+}
+.debate-divider{
+  background:rgba(250,246,239,.1);
+}
+.deb-side h3{
+  font-size:.65rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-bottom:1.2rem;
+  padding-bottom:.8rem;
+  border-bottom:1px solid rgba(232,200,74,.2);
+}
+.deb-side p{
+  font-size:.92rem;
+  line-height:1.85;
+  color:rgba(250,246,239,.6);
+  font-weight:300;
+  margin-bottom:1rem;
+}
+.deb-side p strong{color:var(--cream);font-weight:400;}
+.deb-cite{
+  font-size:.6rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(184,134,11,.5);
+}
+
+/* ─── REFERENCES ─── */
+#references{
+  background:var(--pale);
+  padding:4rem 4rem 5rem;
+}
+#references .s-heading{font-size:1.8rem;}
+.ref-list{
+  margin-top:2rem;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.ref-row{
+  display:grid;
+  grid-template-columns:2.5rem 1fr;
+  gap:1.5rem;
+  padding:1.5rem 0;
+  border-top:1px solid rgba(184,134,11,.15);
+}
+.ref-n{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  font-weight:900;
+  color:rgba(184,134,11,.3);
+  line-height:1.1;
+}
+.ref-body{
+  font-size:.85rem;
+  line-height:1.7;
+  color:var(--mid);
+  font-weight:300;
+}
+.ref-body strong{font-weight:500;color:var(--ink);}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--ink);
+  padding:2rem 4rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:2px solid var(--gold);
+}
+footer p{
+  font-size:.62rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(250,246,239,.35);
+}
+
+/* ─── ANIMATIONS ─── */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.on{opacity:1;transform:translateY(0);}
+.reveal-left{
+  opacity:0;
+  transform:translateX(-24px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal-left.on{opacity:1;transform:translateX(0);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .page-1-header,.hero-body,section,#debate,#references,footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero-body{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .deco-letter{display:none;}
+  .two-col,.cases-grid,.digital-layout,.mech-grid,.timeline-track,.debate-cols{grid-template-columns:1fr;}
+  .debate-divider{display:none;}
+  .hero-stat-row{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     PAGE 1
+══════════════════════════════════════ -->
+<div class="page-1">
+  <div class="deco-letter">A</div>
+
+  <header class="page-1-header">
+    <div class="site-label">Art &amp; Activism — Public Education Project</div>
+    <div class="header-right">Humanities · Media · Social Change</div>
+  </header>
+
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-kicker">The Role of Creative Expression in Social Change</div>
+      <h1 class="hero-title">
+        When Art
+        <span>Becomes a</span>
+        Weapon
+      </h1>
+      <p class="hero-desc">Throughout history, art and writing have functioned as some of humanity's most powerful tools for challenging injustice, amplifying silenced voices, and mobilizing collective action — especially when conventional speech is restricted.</p>
+      <div class="hero-stat-row">
+        <div class="hero-stat">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Years of protest art<br/>in America alone</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Core functions:<br/>Resistance &amp; Identity</div>
+        </div>
+        <div class="hero-stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Forms: mural, poster,<br/>street art, photography</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="definition-box">
+        <div class="def-word">Protest Art /ˈprōtest ärt/</div>
+        <div class="def-text">Creative works — visual, written, or performative — that challenge existing power structures, advocate for social change, and give public presence to communities whose voices have been suppressed or ignored by official institutions.</div>
+      </div>
+      <div class="pull-quote-box">
+        <div class="pq-text">"Great protest art opens up your mind; it helps you see more presciently the world we live in — and how it could actually change."</div>
+        <div class="pq-attr">Dread Scott — via The New York Times, 2020</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <span class="band-text">Art as Activism</span>
+    <div class="band-line"></div>
+    <span class="band-text">Writing as Resistance</span>
+    <div class="band-line"></div>
+    <span class="band-text">Creativity &amp; Power</span>
+    <div class="band-line"></div>
+    <span class="band-text">Public Voice</span>
+    <div class="band-line"></div>
+    <span class="band-text">Social Movements</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     WHAT IS PROTEST ART
+══════════════════════════════════════ -->
+<section id="what-is">
+  <div class="s-eyebrow reveal">The Foundation</div>
+  <h2 class="s-heading reveal">What makes art a form of <em>activism?</em></h2>
+  <div class="two-col">
+    <div class="body-text reveal">
+      <p>When art is used as a form of activism, it becomes a means of communicating messages that call for social transformation and <strong>make the invisible visible</strong> to those who hold power and have the tendency to ignore marginalized communities. Unlike policy papers or protests alone, creative works operate on an emotional register that factual arguments cannot easily reach.</p>
+      <p>Scholar Surya Wijaya explains that art has <strong>"a unique ability to evoke empathy and promote a deeper understanding of complex social issues"</strong> — it moves people emotionally rather than intellectually, reaching the part of human consciousness where values actually live (Wijaya, 2025). This is precisely why art has been both celebrated as a force for change and feared by authoritarian regimes throughout history.</p>
+      <p>The placement and context of protest art also amplifies its impact. As Nathalie Cozza argues, street art is powerful partly because of <em>where</em> it appears. Unlike gallery exhibitions, which require an audience to actively seek them out, public street art <strong>"appears in public spaces where people may normally not accept nor expect it"</strong> — imposing itself on passersby who might never have sought out social criticism on their own (Cozza, 2015). There is no opt-out when the message is written on the wall of your daily commute.</p>
+      <p>Literature and writing carry this same civic weight. In dystopian novels such as <em>Fahrenheit 451</em> and <em>1984</em>, the first act of authoritarian control is the silencing of books, language, and images. This fictional logic mirrors real history: if art were truly harmless, no system of power would ever bother suppressing it.</p>
+    </div>
+    <div class="fact-stack reveal">
+      <div class="fact-card">
+        <div class="fc-num">01</div>
+        <div class="fc-title">Emotional Over Intellectual</div>
+        <div class="fc-body">Art reaches people through feeling rather than argument — accessing the part of the mind where attitudes and values actually shift. Statistics inform; art transforms.</div>
+        <div class="tl-src">Wijaya, 2025</div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-num">02</div>
+        <div class="fc-title">Visibility for the Silenced</div>
+        <div class="fc-body">Protest art gives public presence to communities ignored by official institutions — from Mexican-American workers in the 1930s to LGBTQ+ communities fighting the AIDS crisis in the 1980s.</div>
+        <div class="tl-src">Arnold, 2020</div>
+      </div>
+      <div class="fact-card">
+        <div class="fc-num">03</div>
+        <div class="fc-title">Unavoidable by Design</div>
+        <div class="fc-body">Street art and public murals remove the choice to look away. Their placement in everyday spaces — subway walls, city streets — ensures the message reaches beyond already-converted audiences.</div>
+        <div class="tl-src">Cozza, 2015</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TIMELINE
+══════════════════════════════════════ -->
+<section id="timeline">
+  <div class="s-eyebrow">Historical Record</div>
+  <h2 class="s-heading reveal">A century of art speaking <em>truth to power</em></h2>
+  <div class="timeline-track">
+    <div class="tl-item reveal">
+      <div class="tl-year">1930s</div>
+      <div class="tl-artist">Diego Rivera</div>
+      <div class="tl-work">Detroit Industry Murals</div>
+      <div class="tl-desc">Rivera's large-scale murals depicted the lives of industrial laborers, giving "a voice to the silenced Mexican-Americans" resisting exploitation and economic tyranny.</div>
+      <div class="tl-src">Arnold, 2020</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">1987</div>
+      <div class="tl-artist">ACT UP Collective</div>
+      <div class="tl-work">Silence = Death Poster</div>
+      <div class="tl-desc">Six men created a pink triangle on black ground that became the defining symbol of the AIDS resistance movement — an entire generation's fight for survival encoded in a single image.</div>
+      <div class="tl-src">La Force et al., 2020</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">1989</div>
+      <div class="tl-artist">Keith Haring</div>
+      <div class="tl-work">Ignorance = Fear</div>
+      <div class="tl-desc">Haring used his street-art vocabulary to "advocate for the AIDS crisis and give a voice to the LGBTQ+ community who were silenced at the time," distributing posters freely across New York City.</div>
+      <div class="tl-src">Arnold, 2020</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2011</div>
+      <div class="tl-artist">Egyptian Street Artists</div>
+      <div class="tl-work">Cairo Murals</div>
+      <div class="tl-desc">When President Mubarak shut down the internet and cell phones, street art became the primary channel for political communication — demonstrating how creative media fills the void when other speech is suppressed.</div>
+      <div class="tl-src">Cozza, 2015</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-year">2021</div>
+      <div class="tl-artist">Prey Lang Community</div>
+      <div class="tl-work">Visual Activism, Cambodia</div>
+      <div class="tl-desc">Indigenous activists painted themselves in Avatar-inspired colors and shared photographs online. Years of failed conventional protest transformed into an international movement that saved their forest.</div>
+      <div class="tl-src">Young, 2021</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — MECHANISMS
+══════════════════════════════════════ -->
+<section id="mechanisms">
+  <div class="s-eyebrow reveal">How It Works</div>
+  <h2 class="s-heading reveal">The mechanisms through which <em>art creates change</em></h2>
+  <div class="mech-grid">
+    <div class="mech-card reveal">
+      <div class="mech-icon">🎨</div>
+      <div class="mech-title">Building Community Identity</div>
+      <div class="mech-body">Art creates shared symbols, shared languages, and shared purpose among dispersed or marginalized groups. The Silence = Death poster did not merely describe a crisis — it constituted the community that resisted it, giving scattered people a unified public presence.</div>
+      <div class="mech-src">La Force et al., 2020 · New York Times</div>
+    </div>
+    <div class="mech-card reveal">
+      <div class="mech-icon">📢</div>
+      <div class="mech-title">Amplifying Through Digital Platforms</div>
+      <div class="mech-body">Social media has dramatically expanded the reach of activist art. Wijaya notes that "the reach and interactivity afforded by digital platforms expand both the capacity and effectiveness of art in social movements" — making global mobilization possible from a single photograph.</div>
+      <div class="mech-src">Wijaya, 2025 · ACTUAL ECONOMY</div>
+    </div>
+    <div class="mech-card reveal">
+      <div class="mech-icon">✊</div>
+      <div class="mech-title">Filling the Void Left by Censorship</div>
+      <div class="mech-body">When governments restrict speech, art steps in. From Egypt in 2011 to present-day authoritarian contexts, creative expression has consistently served as the communication channel of last resort — carrying political messages when formal media is silenced.</div>
+      <div class="mech-src">Cozza, 2015 · Enculturation</div>
+    </div>
+    <div class="mech-card reveal">
+      <div class="mech-icon">💡</div>
+      <div class="mech-title">Generating Empathy Across Difference</div>
+      <div class="mech-body">Art allows audiences to inhabit perspectives they might otherwise never encounter. Through portraiture, narrative writing, and music, protest artists have historically built bridges between communities — making injustices experienced by strangers feel immediate and personal.</div>
+      <div class="mech-src">Wijaya, 2025; Arnold, 2020</div>
+    </div>
+    <div class="mech-card reveal">
+      <div class="mech-icon">📖</div>
+      <div class="mech-title">Literature as Political Imagination</div>
+      <div class="mech-body">Fiction and poetry expand the political imagination — showing audiences what alternative worlds look like. Works like <em>Fahrenheit 451</em> and <em>1984</em> have shaped public understanding of censorship and surveillance by making abstract threats vivid and personal through narrative.</div>
+      <div class="mech-src">Literary tradition; Arnold, 2020</div>
+    </div>
+    <div class="mech-card reveal">
+      <div class="mech-icon">🌐</div>
+      <div class="mech-title">Maintaining Meaning Under Crisis</div>
+      <div class="mech-body">Beyond political resistance, art sustains communities through hardship by preserving identity, memory, and dignity. Anti-apartheid protest songs in South Africa united communities not only as a fighting tool but as a source of solidarity and shared endurance.</div>
+      <div class="mech-src">Wijaya, 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CASE STUDIES
+══════════════════════════════════════ -->
+<section id="cases">
+  <div class="s-eyebrow">In Practice</div>
+  <h2 class="s-heading reveal">Art activism in the <em>real world</em></h2>
+  <div class="cases-grid">
+    <div class="case-cell reveal">
+      <div class="case-tag">Case Study · Cambodia · 2021</div>
+      <div class="case-title">Photography Saves a Forest</div>
+      <div class="case-sub">Prey Lang Indigenous Community</div>
+      <div class="case-body">The Prey Lang indigenous community in Cambodia spent years trying to protect their forest through conventional protests with little success. When they shifted to creative visual activism — painting themselves in Avatar-inspired colors and sharing photographs on social media — their movement went national, then international. The Cambodian government subsequently declared Prey Lang a wildlife sanctuary. Young (2021) argues it was not the image alone but the <em>emotional power</em> of the image that drove action: the images communicated cultural identity, human dignity, and ecological urgency simultaneously in ways that press releases could not.</div>
+      <div class="case-src">Young, 2021 · South East Asia Research</div>
+    </div>
+    <div class="case-cell reveal">
+      <div class="case-tag">Case Study · New York · 1987–1989</div>
+      <div class="case-title">Two Posters, One Movement</div>
+      <div class="case-sub">ACT UP &amp; Keith Haring</div>
+      <div class="case-body">During the AIDS epidemic, when the US government largely ignored the crisis, two iconic pieces of protest art gave the LGBTQ+ community a public language. The <em>Silence = Death</em> poster — six men, a pink triangle, black background — became the defining symbol of an entire generation's fight for survival. Keith Haring's <em>Ignorance = Fear</em> poster extended this visual vocabulary onto the streets, distributed free of charge across New York City. Both works functioned not just as political statements but as acts of community formation — creating a collective identity for people facing institutional abandonment.</div>
+      <div class="case-src">Arnold, 2020; La Force et al., 2020</div>
+    </div>
+    <div class="case-cell reveal">
+      <div class="case-tag">Case Study · France / Global · 2000s–Present</div>
+      <div class="case-title">Scale as Statement</div>
+      <div class="case-sub">JR and Large-Scale Public Art</div>
+      <div class="case-body">French artist JR has pasted massive photographic portraits of marginalized individuals on building walls in cities around the world — transforming anonymous faces into unavoidable public presences. In Washington D.C., JR recreated the 1968 "I Am A Man" civil rights march on the walls of an abandoned building. The work's power derives directly from its scale and its location: it cannot be avoided, curated, or contained within the comfortable space of a gallery. As Cozza (2015) argues, this kind of street art "imposes itself" — making opting out of the political message impossible for passersby.</div>
+      <div class="case-src">Cozza, 2015 · Enculturation</div>
+    </div>
+    <div class="case-cell reveal">
+      <div class="case-tag">Case Study · Global · 2022</div>
+      <div class="case-title">Disruption as Message</div>
+      <div class="case-sub">Just Stop Oil &amp; Climate Activism</div>
+      <div class="case-body">In 2022, climate activists from Just Stop Oil threw tomato soup on Van Gogh's <em>Sunflowers</em> at London's National Gallery; a separate group targeted a Monet in Germany. Both actions went viral globally. Environmental professor Max Boykoff argued that creative protest "cuts through" the noise of an information-saturated society in ways conventional demonstrations cannot. However, communications expert Susan Joy Hassol countered that many observers "recoil at the sight of seeming to deface treasured art" — a reminder that the relationship between creative disruption and public persuasion is genuinely contested.</div>
+      <div class="case-src">Veltman, 2022 · NPR</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DIGITAL AGE
+══════════════════════════════════════ -->
+<section id="digital">
+  <div class="s-eyebrow reveal">The Digital Dimension</div>
+  <h2 class="s-heading reveal">Art activism in the <em>age of social media</em></h2>
+  <div class="digital-layout">
+    <div class="digital-left">
+      <div class="body-text reveal">
+        <p>The emergence of digital platforms and social media has fundamentally transformed the landscape of art activism. Where protest art once required access to city walls, printing presses, or gallery spaces, <strong>a smartphone now provides every citizen the tools of a visual activist.</strong></p>
+        <p>Sokphea Young's 2021 study of Cambodia demonstrates this transformation concretely: digital platforms allowed locally produced activist images to achieve international reach within hours, bypassing government-controlled media entirely. Young argues that this expansion in reach does not dilute the emotional power of art — it multiplies it, connecting dispersed communities through shared visual language.</p>
+        <p>Wijaya (2025) reinforces this point, noting that digital platforms expand both the capacity and the effectiveness of art in social movements. Anti-apartheid protest songs that once reached thousands on cassette tapes can now reach millions on streaming platforms. Murals painted on city walls are photographed and circulated globally before authorities can paint over them.</p>
+        <p>However, scholars caution that reach alone does not equal impact. The algorithms governing social media often circulate protest art within already-sympathetic audiences, raising questions about whether digital activism creates genuine persuasion or primarily reinforces existing convictions.</p>
+      </div>
+    </div>
+    <div class="digital-right reveal">
+      <div class="stat-banner">
+        <div class="sb-num">📱</div>
+        <div>
+          <div class="sb-text">Smartphones have democratized visual activism — giving every citizen the tools once reserved for professional artists, printers, and institutions with gallery access.</div>
+          <div class="sb-src">Young, 2021</div>
+        </div>
+      </div>
+      <div class="digital-quote">
+        "The reach and interactivity afforded by digital platforms expand both the capacity and effectiveness of art in social movements."
+        <div class="dq-attr">Surya Wijaya, 2025 · ACTUAL ECONOMY</div>
+      </div>
+      <div class="stat-banner">
+        <div class="sb-num">🌍</div>
+        <div>
+          <div class="sb-text">The Cambodian Prey Lang movement achieved in months through creative digital activism what years of conventional protest had failed to accomplish: government recognition and legal protection.</div>
+          <div class="sb-src">Young, 2021 · South East Asia Research</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     THE DEBATE
+══════════════════════════════════════ -->
+<section id="debate">
+  <h2 class="debate-heading reveal">Does protest art <em>actually change things?</em> The scholarly debate.</h2>
+  <div class="debate-cols">
+    <div class="deb-side reveal">
+      <h3>Evidence that it does</h3>
+      <p>Young's Cambodia study shows creative activism achieving in months what conventional protest could not achieve in years — a concrete, verifiable outcome (forest protection) traceable to a shift in communication strategy.</p>
+      <p>Arnold's historical survey demonstrates that <strong>protest art has consistently amplified communities</strong> otherwise invisible to power. Rivera's murals, Haring's posters, and the Silence = Death image all gave suppressed communities a public language at moments when no other channel was available.</p>
+      <p>Wijaya argues that art's emotional register uniquely equips it to shift values, not just inform — reaching people at the level of feeling where durable change actually occurs.</p>
+      <div class="deb-cite">Young, 2021; Arnold, 2020; Wijaya, 2025</div>
+    </div>
+    <div class="debate-divider"></div>
+    <div class="deb-side reveal">
+      <h3>Grounds for skepticism</h3>
+      <p>A curator featured in the New York Times posed a hard challenge: <strong>"It can be hard to say something is really political art if nothing really changed externally in the world."</strong> Impact, by this view, is not optional — it is constitutive of the category.</p>
+      <p>Climate communications expert Susan Joy Hassol argues that provocative creative protest — such as the Van Gogh soup incident — can alienate sympathetic audiences by associating a cause with destruction rather than constructive vision.</p>
+      <p>Social media algorithms may circulate protest art primarily within already-converted communities, limiting its cross-ideological reach and raising questions about whether digital activism produces persuasion or only amplification.</p>
+      <div class="deb-cite">La Force et al., 2020; Veltman, 2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     REFERENCES
+══════════════════════════════════════ -->
+<section id="references">
+  <div class="s-eyebrow reveal">Cited Sources</div>
+  <h2 class="s-heading reveal">References</h2>
+  <div class="ref-list">
+    <div class="ref-row reveal">
+      <div class="ref-n">1</div>
+      <div class="ref-body"><strong>Arnold, Haley.</strong> "A Very Brief History of Protest Art in America." <em>Cicada Creative Magazine</em>, 15 Sept. 2020. cicadacreativemag.com/blog/protest-art/.</div>
+    </div>
+    <div class="ref-row reveal">
+      <div class="ref-n">2</div>
+      <div class="ref-body"><strong>Cozza, Nathalie.</strong> "Getting the Word Out. Public Street Art for Rhetorical Study." <em>Enculturation</em>, 23 Nov. 2015. enculturation.net/getting-the-word-out.</div>
+    </div>
+    <div class="ref-row reveal">
+      <div class="ref-n">3</div>
+      <div class="ref-body"><strong>La Force, Thessaly, et al.</strong> "The 25 Most Influential Works of American Protest Art Since World War II." <em>The New York Times</em>, 15 Oct. 2020. nytimes.com/2020/10/15/t-magazine/most-influential-protest-art.html.</div>
+    </div>
+    <div class="ref-row reveal">
+      <div class="ref-n">4</div>
+      <div class="ref-body"><strong>Veltman, Chloe.</strong> "Climate Activists Have Been Attacking Artworks Recently, but How Effective Is This?" <em>NPR</em>, 28 Oct. 2022. npr.org/2022/10/28/1131912007.</div>
+    </div>
+    <div class="ref-row reveal">
+      <div class="ref-n">5</div>
+      <div class="ref-body"><strong>Wijaya, Surya.</strong> "The Power of Arts in Social Activism: Exploring Creative Forms of Protest and Engagement." <em>ACTUAL ECONOMY: Afro-Asian solutions to global challenges</em>, 2025, pp. 157–159.</div>
+    </div>
+    <div class="ref-row reveal">
+      <div class="ref-n">6</div>
+      <div class="ref-body"><strong>Young, Sokphea.</strong> "Citizens of Photography: Visual Activism, Social Media and Rhetoric of Collective Action in Cambodia." <em>South East Asia Research</em> 29.1 (2021): 53–71. doi.org/10.1080/0967828X.2021.1885305.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Art &amp; Activism — Public Education Project</p>
+  <p>When Art Becomes a Weapon</p>
+  <p>Sources: Arnold · Cozza · La Force · Veltman · Wijaya · Young</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => {
+        e.target.classList.add('on');
+      }, i * 80);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal, .reveal-left').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
